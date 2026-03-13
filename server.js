@@ -21,16 +21,24 @@ const productos = [
 
 app.get("/api/productos", (req, res) => {
   const query = req.query.q;
+  const categoria = req.query.categoria;
   
   setTimeout(() => {
+    let filteredProductos = productos;
+
+    if (categoria && categoria !== "todas") {
+      filteredProductos = filteredProductos.filter(p => 
+        p.categoria.toLowerCase() === categoria.toLowerCase()
+      );
+    }
+
     if (query) {
-      const filteredProductos = productos.filter(p => 
+      filteredProductos = filteredProductos.filter(p => 
         p.nombre.toLowerCase().includes(query.toLowerCase())
       );
-      res.json(filteredProductos);
-    } else {
-      res.json(productos);
     }
+    
+    res.json(filteredProductos);
   }, 1500);
 });
 

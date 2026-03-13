@@ -1,0 +1,26 @@
+/* Estilos para el filtro de categorías (css/filter.css) */
+
+#selectCategoria {
+  padding: 12px 15px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: white;
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  outline: none;
+  transition: border-color 0.2s;
+  min-width: 180px;
+}
+
+#selectCategoria:focus {
+  border-color: #0d6efd;
+}
+
+/* Ajustes adicionales para pantallas pequeñas */
+@media (max-width: 600px) {
+  .busqueda-contenedor {
+    flex-direction: column;
+  }
+}

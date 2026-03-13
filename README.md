@@ -4,9 +4,9 @@ Este proyecto es una práctica de desarrollo web profesional orientada a la **pr
 
 ## 📋 Características
 
-- **API REST simulada:** Endpoint `/api/productos` que devuelve un listado de productos en formato JSON con un retraso de 1.5 segundos. Soporta filtrado por nombre mediante el parámetro de consulta `?q=`.
+- **API REST simulada:** Endpoint `/api/productos` que devuelve un listado de productos en formato JSON con un retraso de 1.5 segundos. Soporta filtrado por nombre y categoría de manera combinada (`?q=&categoria=`).
 - **Frontend Vanilla:** Interfaz de usuario construida con HTML, CSS y JavaScript puro (sin frameworks), sirviéndose estáticamente desde la carpeta `public`.
-- **Buscador Asíncrono:** Funcionalidad para buscar productos en tiempo real, conectándose a la API sin recargar la página.
+- **Filtros Asíncronos:** Funcionalidad para buscar productos en tiempo real por nombre de texto y filtrarlos dinámicamente usando un selector de categorías conectándose a la API sin recargar la página.
 - **Manejo de asincronía:** Práctica ideal para la utilización de `fetch` API, manejo de promesas (`async/await`) y renderizado dinámico del DOM.
 
 ## 🛠️ Tecnologías Utilizadas
@@ -19,9 +19,13 @@ Este proyecto es una práctica de desarrollo web profesional orientada a la **pr
 ```text
 practica-asincrona-web/
 ├── public/                 # Archivos estáticos del frontend
+│   ├── css/                # Estilos modulares adiciones
+│   │   └── filter.css      # Estilos del filtro de categorías
+│   ├── js/                 # Archivos de control adicionales
+│   │   └── filter.js       # Lógica asíncrona del filtro de categorías
 │   ├── app.js              # Lógica para cargar todos los productos
-│   ├── index.html          # Vista principal con buscador
-│   ├── search.js           # Lógica asíncrona del buscador de productos
+│   ├── index.html          # Vista principal con buscador y filtros
+│   ├── search.js           # Lógica asíncrona del buscador por nombre
 │   ├── search.css          # Estilos del buscador
 │   └── styles.css          # Estilos generales de la aplicación
 ├── .gitignore
