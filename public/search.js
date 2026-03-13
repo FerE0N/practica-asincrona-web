@@ -5,6 +5,7 @@
   const inputBusqueda = document.getElementById("inputBusqueda");
   const mensaje = document.getElementById("mensaje");
   const listaProductos = document.getElementById("listaProductos");
+  const loader = document.getElementById("loader");
 
   if (!btnBuscar || !inputBusqueda || !mensaje || !listaProductos) {
     console.error("Faltan elementos en el DOM para la búsqueda");
@@ -29,6 +30,9 @@
 
     mensaje.textContent = "Buscando productos...";
     listaProductos.innerHTML = "";
+
+    // Mostrar la animación de carga
+    if (loader) loader.style.display = "flex";
 
     try {
       // Llamada asíncrona enviando el parámetro de búsqueda
@@ -62,6 +66,9 @@
     } catch (error) {
       mensaje.textContent = "Ocurrió un error al buscar los productos";
       console.error(error);
+    } finally {
+      // Ocultar la animación de carga
+      if (loader) loader.style.display = "none";
     }
   }
 })();

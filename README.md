@@ -6,7 +6,7 @@ Este proyecto es una práctica de desarrollo web profesional orientada a la **pr
 
 - **API REST simulada:** Endpoint `/api/productos` que devuelve un listado de productos en formato JSON con un retraso de 1.5 segundos. Soporta filtrado por nombre y categoría de manera combinada (`?q=&categoria=`).
 - **Frontend Vanilla:** Interfaz de usuario construida con HTML, CSS y JavaScript puro (sin frameworks), sirviéndose estáticamente desde la carpeta `public`.
-- **Filtros Asíncronos:** Funcionalidad para buscar productos en tiempo real por nombre de texto y filtrarlos dinámicamente usando un selector de categorías conectándose a la API sin recargar la página.
+- **Filtros Asíncronos y UX Mejorada:** Funcionalidad para buscar productos en tiempo real y filtrarlos dinámicamente usando un menú de categorías. Incluye una **Animación de Carga Asíncrona (Spinner)** diseñada con puro CSS para proveer feedback inmediato cada vez que el programa se conecta a la API sin recargar la página.
 - **Manejo de asincronía:** Práctica ideal para la utilización de `fetch` API, manejo de promesas (`async/await`) y renderizado dinámico del DOM.
 
 ## 🛠️ Tecnologías Utilizadas

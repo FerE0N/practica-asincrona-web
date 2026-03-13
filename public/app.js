@@ -1,12 +1,16 @@
 const btnCargar = document.getElementById("btnCargar");
 const mensaje = document.getElementById("mensaje");
 const listaProductos = document.getElementById("listaProductos");
+const loader = document.getElementById("loader");
 
 btnCargar.addEventListener("click", cargarProductos);
 
 async function cargarProductos() {
   mensaje.textContent = "Cargando productos...";
   listaProductos.innerHTML = "";
+  
+  // Mostrar la animación de carga
+  if (loader) loader.style.display = "flex";
 
   try {
     const respuesta = await fetch("/api/productos");
@@ -34,5 +38,8 @@ async function cargarProductos() {
   } catch (error) {
     mensaje.textContent = "Ocurrió un error al cargar los productos";
     console.error(error);
+  } finally {
+    // Ocultar la animación de carga, ocurra un error o tenga éxito
+    if (loader) loader.style.display = "none";
   }
 }

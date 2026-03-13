@@ -5,6 +5,7 @@
   const inputBusqueda = document.getElementById("inputBusqueda"); // Para mantener búsqueda actual
   const mensaje = document.getElementById("mensaje");
   const listaProductos = document.getElementById("listaProductos");
+  const loader = document.getElementById("loader");
 
   if (!selectCategoria || !mensaje || !listaProductos) {
     console.error("Faltan elementos en el DOM para el filtro por categoría");
@@ -25,6 +26,9 @@
 
     mensaje.textContent = "Filtrando productos...";
     listaProductos.innerHTML = "";
+
+    // Mostrar la animación de carga
+    if (loader) loader.style.display = "flex";
 
     try {
       const respuesta = await fetch(url);
@@ -57,6 +61,9 @@
     } catch (error) {
       mensaje.textContent = "Ocurrió un error al filtrar los productos";
       console.error(error);
+    } finally {
+      // Ocultar la animación de carga
+      if (loader) loader.style.display = "none";
     }
   }
 })();
