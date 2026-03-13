@@ -4,8 +4,9 @@ Este proyecto es una práctica de desarrollo web profesional orientada a la **pr
 
 ## 📋 Características
 
-- **API REST simulada:** Endpoint `/api/productos` que devuelve un listado de productos en formato JSON con un retraso de 1.5 segundos.
+- **API REST simulada:** Endpoint `/api/productos` que devuelve un listado de productos en formato JSON con un retraso de 1.5 segundos. Soporta filtrado por nombre mediante el parámetro de consulta `?q=`.
 - **Frontend Vanilla:** Interfaz de usuario construida con HTML, CSS y JavaScript puro (sin frameworks), sirviéndose estáticamente desde la carpeta `public`.
+- **Buscador Asíncrono:** Funcionalidad para buscar productos en tiempo real, conectándose a la API sin recargar la página.
 - **Manejo de asincronía:** Práctica ideal para la utilización de `fetch` API, manejo de promesas (`async/await`) y renderizado dinámico del DOM.
 
 ## 🛠️ Tecnologías Utilizadas
@@ -18,9 +19,11 @@ Este proyecto es una práctica de desarrollo web profesional orientada a la **pr
 ```text
 practica-asincrona-web/
 ├── public/                 # Archivos estáticos del frontend
-│   ├── app.js              # Lógica de cliente (peticiones asíncronas)
-│   ├── index.html          # Vista principal
-│   └── styles.css          # Estilos de la aplicación
+│   ├── app.js              # Lógica para cargar todos los productos
+│   ├── index.html          # Vista principal con buscador
+│   ├── search.js           # Lógica asíncrona del buscador de productos
+│   ├── search.css          # Estilos del buscador
+│   └── styles.css          # Estilos generales de la aplicación
 ├── .gitignore
 ├── package.json            # Dependencias y scripts del proyecto
 ├── package-lock.json

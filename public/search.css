@@ -1,0 +1,32 @@
+.busqueda-contenedor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  gap: 10px;
+}
+
+#inputBusqueda {
+  padding: 12px 15px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#inputBusqueda:focus {
+  border-color: #0d6efd;
+}
+
+#btnBuscar {
+  margin: 0;
+  background-color: #198754; 
+}
+
+#btnBuscar:hover {
+  background-color: #157347;
+}

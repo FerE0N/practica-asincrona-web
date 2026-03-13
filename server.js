@@ -20,8 +20,17 @@ const productos = [
 ];
 
 app.get("/api/productos", (req, res) => {
+  const query = req.query.q;
+  
   setTimeout(() => {
-    res.json(productos);
+    if (query) {
+      const filteredProductos = productos.filter(p => 
+        p.nombre.toLowerCase().includes(query.toLowerCase())
+      );
+      res.json(filteredProductos);
+    } else {
+      res.json(productos);
+    }
   }, 1500);
 });
 
