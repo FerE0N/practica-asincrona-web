@@ -3,8 +3,13 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Presentación Asíncrona de Información</title>
+    <!-- Fuentes de Google: Outfit para diseño premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome (Kit del Usuario) -->
+    <script src="https://kit.fontawesome.com/42164abbe1.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/search.css">
     <link rel="stylesheet" href="css/filter.css">
@@ -17,17 +22,21 @@
 
         <div class="busqueda-contenedor">
             <input type="text" id="inputBusqueda" placeholder="Buscar producto por nombre...">
-            <select id="selectCategoria">
-                <option value="todas">Todas las categorías</option>
-                <option value="Tecnología">Tecnología</option>
-                <option value="Accesorios">Accesorios</option>
-                <option value="Audio">Audio</option>
-            </select>
-
-            <button type="button" id="btnBuscar">Buscar</button>
+            <div class="filtro-wrapper">
+                <i class="fa-solid fa-layer-group icono-filtro"></i>
+                <select id="selectCategoria">
+                    <option value="todas">Todas las categorías</option>
+                    <option value="Tecnología">Tecnología</option>
+                    <option value="Accesorios">Accesorios</option>
+                    <option value="Audio">Audio</option>
+                </select>
+            </div>
+            <button type="button" id="btnBuscar" title="Buscar" aria-label="Buscar"><i
+                    class="fa-solid fa-magnifying-glass"></i></button>
         </div>
 
-        <button type="button" id="btnCargar">Cargar todos los productos</button>
+        <button type="button" id="btnCargar" title="Cargar todos los productos"
+            aria-label="Cargar todos los productos"><i class="fa-solid fa-rotate-right"></i></button>
 
         <!-- Elemento para la animación de carga -->
         <div id="loader" class="loader-container">

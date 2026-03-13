@@ -48,7 +48,13 @@
           const tarjeta = document.createElement("div");
           tarjeta.classList.add("tarjeta");
 
+          let icono = "fa-box";
+          if (producto.categoria === "Tecnología") icono = "fa-laptop";
+          else if (producto.categoria === "Accesorios") icono = "fa-keyboard";
+          else if (producto.categoria === "Audio") icono = "fa-headphones";
+
           tarjeta.innerHTML = `
+            <div class="icono-producto"><i class="fa-solid ${icono}"></i></div>
             <h3>${producto.nombre}</h3>
             <p><strong>Precio:</strong> $${producto.precio}</p>
             <p><strong>Categoría:</strong> ${producto.categoria}</p>
